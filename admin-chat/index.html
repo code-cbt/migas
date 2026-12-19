@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Admin Chat — SMK Apapun</title>
+  <link rel="stylesheet" href="./admin-chat.css" />
+</head>
+<body>
+  <header class="adm-header">
+    <div>
+      <strong>Admin Chat</strong>
+      <div id="admSub" class="adm-sub">Akses Khusus Admin / TU / Kepsek</div>
+    </div>
+    <div class="adm-actions">
+      <a class="adm-chip" href="./arsip-chat.html">Arsip Chat <span id="archiveBadge" class="badge-red">0</span></a>
+      <button type="button" id="btnLogoutAdm" class="adm-chip" hidden>Keluar</button>
+    </div>
+  </header>
+
+  <section id="admLoginWrap" class="adm-login-wrap">
+    <form id="admLoginForm" class="adm-card stack">
+      <h1>Masuk Admin Chat</h1>
+      <p>Hanya akun berhak Kelola Chat (Admin, TU, Kepsek) yang dapat masuk.</p>
+      <input id="admUser" type="text" required placeholder="Username (contoh: admin.utama, tu.spp, kepsek)" />
+      <input id="admPass" type="password" required placeholder="Password" />
+      <button type="submit" class="btn-navy">Masuk</button>
+      <div id="admLoginErr" class="err-text"></div>
+    </form>
+  </section>
+
+  <main id="admMain" class="adm-shell" hidden>
+    <nav class="adm-nav">
+      <button type="button" class="adm-tab is-active" data-menu="all">Semua Chat</button>
+      <button type="button" class="adm-tab" data-menu="unread">Belum Dibaca</button>
+      <button type="button" class="adm-tab" data-menu="guest">Tamu</button>
+      <button type="button" class="adm-tab" data-menu="ortu">Orang Tua</button>
+      <button type="button" class="adm-tab" data-menu="siswa">Siswa</button>
+      <button type="button" class="adm-tab" data-menu="guru">Guru</button>
+      <button type="button" class="adm-tab" data-menu="waka">Waka</button>
+      <button type="button" class="adm-tab" data-menu="kepsek">Kepsek</button>
+      <button type="button" class="adm-tab" data-menu="groups">Semua Grup</button>
+      <button type="button" class="adm-tab" data-menu="queue">Antrean Offline</button>
+      <button type="button" class="adm-tab" data-menu="forwarded">Diteruskan</button>
+      <button type="button" class="adm-tab" data-menu="settings">Pengaturan Kontak</button>
+    </nav>
+
+    <div class="adm-grid">
+      <section id="admListPanel" class="adm-card"></section>
+
+      <section class="adm-card">
+        <div class="chat-top">
+          <div>
+            <strong id="admChatTitle">Pilih percakapan atau anggota grup</strong>
+            <div id="admEncNote" class="adm-muted">E2E Relay • Tidak simpan permanen di server • Lampiran di perangkat</div>
+          </div>
+          <div class="row-gap">
+            <select id="forwardTarget">
+              <option value="TU">Teruskan ke TU</option>
+              <option value="Guru Wali">Teruskan ke Guru Wali</option>
+              <option value="Waka">Teruskan ke Waka</option>
+              <option value="Kepsek">Teruskan ke Kepsek</option>
+              <option value="Admin Lain">Teruskan ke Admin Lain</option>
+            </select>
+            <input id="forwardNote" type="text" placeholder="Catatan..." />
+            <button type="button" id="btnForward" class="adm-chip">Teruskan</button>
+          </div>
+        </div>
+
+        <div id="admMessages" class="adm-msgs"></div>
+
+        <form id="admSendForm" class="row-gap" style="margin-top:10px;">
+          <input id="admMsgInput" type="text" required placeholder="Balas pesan..." style="flex:1;" />
+          <button type="submit" class="btn-navy">Kirim</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./admin-chat.js"></script>
+</body>
+</html>

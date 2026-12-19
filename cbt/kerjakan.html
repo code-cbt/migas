@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Kerjakan Soal CBT — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./cbt.css" />
+</head>
+<body>
+  <div id="cbtWaitOverlay" class="cbt-wait-overlay">
+    <div class="card" style="max-width:420px;color:var(--text-main);">
+      <h2 style="margin-top:0;">Silahkan menunggu, hasil sedang direkap</h2>
+      <p style="color:var(--text-muted);margin-bottom:0;">Jawaban Anda sedang diamankan ke penyimpanan...</p>
+    </div>
+  </div>
+
+  <header class="cbt-topbar">
+    <div>
+      <strong id="pesertaLabel">Peserta Ujian</strong>
+      <div id="tokenLabel" style="font-size:0.85rem;color:#DBEAFE;"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span id="cbtTimer" class="cbt-timer">01:00:00</span>
+      <button type="button" id="btnSelesai" class="btn btn-secondary" disabled>Selesai (Min. 30 Menit)</button>
+    </div>
+  </header>
+
+  <main class="cbt-shell">
+    <div class="grid-2" style="grid-template-columns:2fr 1fr;">
+      <section class="card">
+        <div id="soalHeader" style="color:var(--text-muted);font-weight:600;"></div>
+        <h2 id="soalTeks" style="margin:10px 0 16px;"></h2>
+        <div id="soalOpsi" style="display:grid;gap:10px;"></div>
+        <textarea id="soalEssay" rows="5" placeholder="Tulis jawaban essay di sini..." style="display:none;width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;"></textarea>
+        <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px;">
+          <button type="button" id="btnPrev" class="btn btn-secondary">Sebelumnya</button>
+          <button type="button" id="btnNext" class="btn btn-primary">Berikutnya</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0;">Daftar Nomor Soal</h3>
+        <div id="nomorGrid" class="cbt-nav-grid"></div>
+        <div id="saveStatus" style="margin-top:12px;font-size:0.88rem;color:var(--success);font-weight:600;"></div>
+        <div id="violationInfo" style="margin-top:6px;font-size:0.85rem;color:var(--danger);"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./cbt.js"></script>
+  <script>
+    (function () {
+      var session = window.CbtEngine.getSession();
+      if (!session) {
+        location.href = "./login.html";
+        return;
+      }
+
+      var questions = window.CbtEngine.getShuffledQuestions(session.username);
+      var answers = window.CbtEngine.getAnswers();
+      var current = 0;
+      var violations = 0;
+
+      document.getElementById("pesertaLabel").textContent = "Peserta: " + session.username + (session.susulan ? " [SUSULAN]" : "");
+      document.getElementById("tokenLabel").textContent = "Token: " + session.token;
+
+      function renderQuestion() {
+        var q = questions[current];
+        document.getElementById("soalHeader").textContent = "Soal " + (current + 1) + " dari " + questions.length + " (" + q.type.toUpperCase() + ")";
+        document.getElementById("soalTeks").textContent = q.text;
+
+        var opsiBox = document.getElementById("soalOpsi");
+        var essayBox = document.getElementById("soalEssay");
+        var val = answers[q.id] || "";
+
+        if (q.type === "pg") {
+          essayBox.style.display = "none";
+          opsiBox.style.display = "grid";
+          opsiBox.innerHTML = q.options.map(function (opt) {
+            var checked = val === opt ? "checked" : "";
+            return "<label class='card' style='padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center;'><input type='radio' name='opt' value='" + opt + "' " + checked + " /><span>" + opt + "</span></label>";
+          }).join("");
+          opsiBox.querySelectorAll("input[name='opt']").forEach(function (radio) {
+            radio.addEventListener("change", function () {
+              answers[q.id] = radio.value;
+              window.CbtEngine.saveAnswers(answers);
+              document.getElementById("saveStatus").textContent = "Tersimpan otomatis";
+              renderGrid();
+            });
+          });
+        } else {
+          opsiBox.style.display = "none";
+          essayBox.style.display = "block";
+          essayBox.value = val;
+          essayBox.oninput = function () {
+            answers[q.id] = essayBox.value;
+            window.CbtEngine.saveAnswers(answers);
+            document.getElementById("saveStatus").textContent = "Tersimpan otomatis";
+            renderGrid();
+          };
+        }
+        renderGrid();
+      }
+
+      function renderGrid() {
+        var grid = document.getElementById("nomorGrid");
+        grid.innerHTML = questions.map(function (q, idx) {
+          var cls = "cbt-q-btn";
+          if (answers[q.id]) cls += " is-answered";
+          if (idx === current) cls += " is-current";
+          return "<button type='button' class='" + cls + "' data-i='" + idx + "'>" + (idx + 1) + "</button>";
+        }).join("");
+        grid.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            current = Number(btn.getAttribute("data-i"));
+            renderQuestion();
+          });
+        });
+      }
+
+      document.getElementById("btnPrev").addEventListener("click", function () {
+        if (current > 0) { current--; renderQuestion(); }
+      });
+      document.getElementById("btnNext").addEventListener("click", function () {
+        if (current < questions.length - 1) { current++; renderQuestion(); }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          violations++;
+          document.getElementById("violationInfo").textContent = "Peringatan pindah tab: " + violations + "x";
+        }
+      });
+
+      setInterval(function () {
+        var elapsedSec = Math.floor((Date.now() - session.loginAt) / 1000);
+        var rem = Math.max(0, session.durationSec - elapsedSec);
+        var mm = String(Math.floor(rem / 60)).padStart(2, "0");
+        var ss = String(rem % 60).padStart(2, "0");
+        document.getElementById("cbtTimer").textContent = mm + ":" + ss;
+
+        // Klausul 3: 100% selesai dihitung dari login setelah 30 menit
+        var btn = document.getElementById("btnSelesai");
+        if (elapsedSec >= 30 * 60 || rem === 0) {
+          btn.disabled = false;
+          btn.textContent = "Selesai & Kumpulkan";
+        }
+      }, 1000);
+
+      document.getElementById("btnSelesai").addEventListener("click", function () {
+        window.CbtEngine.showWait("Silahkan menunggu, hasil sedang direkap");
+        setTimeout(function () {
+          window.CbtEngine.submitExam(session, questions, answers, violations);
+          location.href = "./selesai.html";
+        }, window.CbtEngine.antiCollisionDelayMs());
+      });
+
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>

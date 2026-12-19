@@ -1,0 +1,61 @@
+TUTORIAL LENGKAP PEMASANGAN (BAHASA SEDERHANA UNTUK SMP & ORANG TUA)
+====================================================================
+Nama Contoh : SMK Apapun
+Domain Target: www.namaweb.sch.id
+Repo GitHub : https://github.com/username/nama-repo
+
+LANGKAH 1: BUAT 2 PROYEK SUPABASE & TEMPEL SQL
+1. Buka https://supabase.com lalu login/daftar gratis.
+2. Buat Proyek #1: nama "web-elearning-chat".
+   - Masuk ke SQL Editor.
+   - Tempel dan jalankan: schema-web.sql, schema-elearning.sql, schema-chat.sql, arsip-otomatis.sql, seed-contoh.sql.
+3. Buat Proyek #2: nama "cbt-ujian".
+   - Masuk ke SQL Editor.
+   - Tempel dan jalankan: schema-cbt.sql.
+4. Catat Project URL dan anon public key dari kedua proyek.
+
+LANGKAH 2: UNGGAH KE GITHUB & AKTIFKAN PAGES
+1. Buat repositori baru di GitHub (contoh: nama-repo).
+2. Ekstrak ZIP proyek, lalu unggah semua file & folder (pastikan .nojekyll ikut terunggah).
+3. Buka Settings -> Pages -> Source: Deploy from a branch -> pilih branch main dan folder /(root) -> Save.
+
+LANGKAH 3: UJI DI GITHUB.IO
+1. Tunggu 1-3 menit hingga situs aktif di:
+   https://username.github.io/nama-repo/
+2. Uji halaman:
+   - Beranda: https://username.github.io/nama-repo/
+   - CBT: https://username.github.io/nama-repo/cbt/login.html
+   - Chat App: https://username.github.io/nama-repo/chat-app/
+   - Admin Chat: https://username.github.io/nama-repo/admin-chat/
+3. Di Supabase Auth -> URL Configuration, tambahkan URL github.io dan domain utama.
+
+LANGKAH 4: TAUTKAN DOMAIN (DNS CNAME + A RECORD + HTTPS)
+1. Buka panel DNS domain www.namaweb.sch.id.
+2. Tambahkan A Record untuk root (@) mengarah ke IP GitHub Pages:
+   185.199.108.153
+   185.199.109.153
+   185.199.110.153
+   185.199.111.153
+3. Tambahkan CNAME untuk www mengarah ke username.github.io.
+4. Salin CNAME.example menjadi CNAME berisi: www.namaweb.sch.id
+5. Di GitHub -> Settings -> Pages -> Custom domain: isi www.namaweb.sch.id -> Save -> centang Enforce HTTPS.
+
+LANGKAH 5: BUILD 2 APK DI ANDROID STUDIO
+1. Buka folder chat-sekolah-apk di Android Studio (Min SDK 24, Kotlin).
+   - Ubah 1 baris BASE_URL di MainActivity.kt (uji: https://username.github.io/nama-repo/ , final: https://www.namaweb.sch.id/).
+   - Build -> Build Bundle(s) / APK(s) -> Build APK(s) -> Chat-Sekolah-SMK-Apapun-v1.0.0.apk.
+2. Buka folder admin-chat-apk di Android Studio, ganti BASE_URL, lalu build:
+   Admin-Chat-SMK-Apapun-v1.0.0.apk.
+
+LANGKAH 6: ISI PENGATURAN KONTAK ASLI
+1. Masuk ke Admin Chat -> Pengaturan Kontak.
+2. Ganti placeholder email (admin@namaweb.sch.id) dan nomor WA (+62...) dengan kontak resmi sekolah.
+3. Atur durasi arsip otomatis chat tamu (default 24 jam; pilihan 12/24/48 jam).
+
+LANGKAH 7: CARA PAKAI TIAP PERAN
+- Tamu / Orang Tua Publik: Buka web tanpa login untuk baca berita, galeri, jadwal, lalu klik Chat di kanan bawah untuk tanya Admin.
+- Siswa: Login form biasa -> akses materi, tugas, nilai, jadwal, CBT di /cbt/, dan APK Chat Sekolah (grup kelasnya).
+- Orang Tua: Pantau nilai, absensi, SPP, dan chat Wali Kelas/Admin.
+- Guru / Wali Kelas: Kelola materi, tugas, nilai, absensi, ulangan harian, dan WA massal/tertarget.
+- Kepala Sekolah / Waka / Kajur: Pantau laporan PDF, jadwal 5/6 hari, persetujuan lintas mapel & organisasi.
+- Admin / TU: Kelola akun, SPP, PPDB, berita, tambah admin terbatas, monitoring CBT, dan APK Admin Chat.

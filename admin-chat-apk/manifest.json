@@ -1,0 +1,9 @@
+{
+  "appName": "Admin Chat - SMK Apapun",
+  "packageName": "com.smkapapun.adminchat",
+  "versionName": "1.0.0",
+  "minSdk": 24,
+  "targetPath": "admin-chat/",
+  "userAgent": "AdminChat-App",
+  "outputApk": "Admin-Chat-SMK-Apapun-v1.0.0.apk"
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Arsip Chat Tamu 1x24 Jam — Admin Chat</title>
+  <link rel="stylesheet" href="./admin-chat.css" />
+</head>
+<body>
+  <header class="adm-header">
+    <div>
+      <strong>Arsip Otomatis Chat Tamu (1x24 Jam)</strong>
+      <div class="adm-sub">Hanya tampil di APK / Panel Admin Chat</div>
+    </div>
+    <div class="adm-actions">
+      <a class="adm-chip" href="./index.html">Kembali ke Admin Chat</a>
+      <button type="button" id="btnRunArchiveSweep" class="adm-chip">Cek Arsip Sekarang</button>
+    </div>
+  </header>
+
+  <main class="adm-shell">
+    <div id="archiveToast" class="archive-banner" hidden></div>
+
+    <div class="adm-card">
+      <h1 style="margin-top:0;">Daftar Arsip Tamu</h1>
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Nama Tamu</th>
+            <th>Tujuan Awal</th>
+            <th>Tanggal Chat</th>
+            <th>Tanggal Diarsipkan</th>
+            <th>Jumlah Pesan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="archiveBody"></tbody>
+      </table>
+    </div>
+
+    <div id="archiveReader" class="adm-card" style="margin-top:14px;" hidden>
+      <h2 style="margin-top:0;">Baca Arsip (Label: Diarsipkan Otomatis)</h2>
+      <div id="archiveReaderBody" class="stack"></div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./admin-chat.js"></script>
+  <script>
+    (function () {
+      function renderArchiveTable() {
+        var list = window.AdminChatStore.getArchive();
+        var body = document.getElementById("archiveBody");
+        body.innerHTML = list.map(function (item, idx) {
+          return (
+            "<tr>" +
+            "<td>" + item.guestName + "</td>" +
+            "<td>" + item.targetAdmin + "</td>" +
+            "<td>" + item.chatDate + "</td>" +
+            "<td>" + item.archivedAt + "</td>" +
+            "<td>" + item.messages.length + "</td>" +
+            "<td class='row-gap'>" +
+            "<button type='button' class='adm-chip' data-view='" + idx + "'>Lihat Arsip</button>" +
+            "<button type='button' class='adm-chip' data-restore='" + idx + "'>Kembalikan ke Aktif</button>" +
+            "</td></tr>"
+          );
+        }).join("") || "<tr><td colspan='6'>Belum ada chat tamu yang diarsipkan.</td></tr>";
+
+        body.querySelectorAll("[data-view]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = list[Number(btn.getAttribute("data-view"))];
+            document.getElementById("archiveReader").hidden = false;
+            document.getElementById("archiveReaderBody").innerHTML = item.messages.map(function (m) {
+              return "<div class='adm-msg-item'><strong>" + m.sender + ":</strong> " + m.text + " <small>(Diarsipkan otomatis)</small></div>";
+            }).join("");
+          });
+        });
+
+        body.querySelectorAll("[data-restore]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-restore"));
+            window.AdminChatStore.restoreArchive(idx);
+            renderArchiveTable();
+          });
+        });
+      }
+
+      document.getElementById("btnRunArchiveSweep").addEventListener("click", function () {
+        var moved = window.AdminChatStore.runAutoArchive();
+        if (moved.length) {
+          var banner = document.getElementById("archiveToast");
+          banner.textContent = "Chat Tamu " + moved[0].guestName + " telah diarsipkan otomatis setelah 24 jam.";
+          banner.hidden = false;
+        }
+        renderArchiveTable();
+      });
+
+      renderArchiveTable();
+    })();
+  </script>
+</body>
+</html>

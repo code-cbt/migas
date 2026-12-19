@@ -1,0 +1,33 @@
+{
+  "schoolName": "SMK Apapun",
+  "domain": "www.namaweb.sch.id",
+  "githubRepo": "nama-repo",
+  "githubOwner": "username",
+  "theme": {
+    "bg": "#F2F4F7",
+    "surface": "#FFFFFF",
+    "navy": "#0B2F5B",
+    "accent": "#1D4ED8",
+    "minTapTargetPx": 44
+  },
+  "supabaseWeb": {
+    "url": "https://lzarbyqnipwodzsqxtye.supabase.co",
+    "anonKey": "sb_publishable_q4Z1Zt0AlhvC2aqmhj6j8A_vQEyZlvl"
+  },
+  "supabaseCbt": {
+    "url": "https://tolkvibvciobsmwrytdi.supabase.co",
+    "anonKey": "sb_publishable_Eb3O8FAtHuJJ2shetP-Qzg_EVuRnwv8"
+  },
+  "contacts": {
+    "email": "ardians88@gmail.com",
+    "whatsapp": "+62881080280688",
+    "guestArchiveHours": 24
+  },
+  "routes": {
+    "home": "./index.html",
+    "elearning": "./elearning/index.html",
+    "cbt": "./cbt/login.html",
+    "chatApp": "./chat-app/index.html",
+    "adminChat": "./admin-chat/index.html"
+  }
+}

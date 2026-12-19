@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Masuk — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-box" href="../index.html">
+        <img class="brand-logo" src="../assets/logo.png" alt="Logo SMK Apapun" />
+        <div class="brand-title">SMK Apapun</div>
+      </a>
+      <nav class="top-nav">
+        <a class="nav-btn" href="../index.html">Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:480px;">
+    <div class="card">
+      <h1 style="margin-top:0;">Masuk Sistem Sekolah</h1>
+      <p style="color:var(--text-muted);">Gunakan akun resmi Anda. Sistem akan mengarahkan otomatis ke panel peran yang sesuai.</p>
+
+      <form id="loginForm" style="display:grid;gap:14px;">
+        <div>
+          <label for="username" style="display:block;font-weight:600;margin-bottom:6px;">Username / NIS / NIP</label>
+          <input id="username" name="username" type="text" required autocomplete="username" style="width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        </div>
+
+        <div>
+          <label for="password" style="display:block;font-weight:600;margin-bottom:6px;">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" style="width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="showPass" type="checkbox" />
+            <span>Lihat Password</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="rememberMe" type="checkbox" checked />
+            <span>Ingat Saya</span>
+          </label>
+          <button type="button" id="btnForgot" class="btn-mini">Lupa Password</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Masuk</button>
+        <div id="loginMsg" style="color:var(--danger);font-weight:600;"></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("loginForm");
+      var passInput = document.getElementById("password");
+      var msgEl = document.getElementById("loginMsg");
+
+      document.getElementById("showPass").addEventListener("change", function () {
+        passInput.type = this.checked ? "text" : "password";
+      });
+
+      document.getElementById("btnForgot").addEventListener("click", function () {
+        msgEl.style.color = "var(--navy)";
+        msgEl.textContent = "Hubungi Admin TU/Operator sekolah atau gunakan tombol Chat di kanan bawah untuk reset password.";
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var u = document.getElementById("username").value.trim();
+        var p = passInput.value;
+        var remember = document.getElementById("rememberMe").checked;
+
+        var res = window.AuthService.login(u, p, remember);
+        if (!res.ok) {
+          msgEl.style.color = "var(--danger)";
+          msgEl.textContent = res.message;
+          return;
+        }
+        window.CONFIG.navigate(res.redirect);
+      });
+    })();
+  </script>
+  <script src="../js/chat-web.js"></script>
+</body>
+</html>

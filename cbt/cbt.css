@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light only;
+}
+
+.cbt-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.cbt-topbar {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cbt-timer {
+  background: #FFFFFF;
+  color: var(--navy);
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cbt-wait-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11, 47, 91, 0.88);
+  color: #FFFFFF;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.cbt-wait-overlay.is-active {
+  display: flex;
+}
+
+.cbt-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cbt-q-btn {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cbt-q-btn.is-answered {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.cbt-q-btn.is-current {
+  background: var(--navy);
+  color: #FFFFFF;
+}

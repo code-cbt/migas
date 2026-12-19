@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Chat Sekolah — SMK Apapun</title>
+  <link rel="stylesheet" href="./chat-app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <strong>Chat Sekolah</strong>
+      <div id="appRoleSub" class="app-sub">Belum masuk</div>
+    </div>
+    <button type="button" id="btnLogoutApp" class="btn-chip" hidden>Keluar</button>
+  </header>
+
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1>Masuk Chat Sekolah</h1>
+      <p>Khusus Kepsek, Guru, Waka, Orang Tua, dan Siswa. Tamu hanya bisa chat di Web.</p>
+      <form id="appLoginForm" class="stack-gap">
+        <input id="appUser" type="text" required placeholder="Username (contoh: siswa.andi, guru.budi, ortu.sari, kepsek, waka)" />
+        <input id="appPass" type="password" required placeholder="Password" />
+        <button type="submit" class="btn-navy">Masuk ke Daftar Chat</button>
+      </form>
+      <div id="guestBlockBox" class="guest-block" hidden>
+        <strong>Tamu hanya bisa chat di Web</strong>
+        <p>Buka <code>www.namaweb.sch.id</code> di browser lalu klik <strong>Chat</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="chatAppView" class="app-shell" hidden>
+    <nav class="app-tabs">
+      <button type="button" class="app-tab is-active" data-view="chats">Daftar Chat</button>
+      <button type="button" class="app-tab" data-view="groups">Grup</button>
+      <button type="button" class="app-tab" data-view="contacts">Kontak</button>
+      <button type="button" class="app-tab" data-view="settings">Pengaturan</button>
+    </nav>
+
+    <section id="view-chats" class="view-panel"></section>
+    <section id="view-groups" class="view-panel" hidden></section>
+    <section id="view-contacts" class="view-panel" hidden></section>
+    <section id="view-settings" class="view-panel" hidden></section>
+
+    <section id="threadModal" class="thread-panel" hidden>
+      <div class="thread-head">
+        <div>
+          <strong id="threadTitle">Ruang Obrolan</strong>
+          <div id="threadStatus" class="app-sub">Online</div>
+        </div>
+        <div class="thread-actions">
+          <button type="button" class="btn-chip" id="btnCallVoice">Suara</button>
+          <button type="button" class="btn-chip" id="btnCallVideo">Video</button>
+          <button type="button" class="btn-chip" id="btnCallGroup">Grup</button>
+          <button type="button" class="btn-chip" id="btnCloseThread">Tutup</button>
+        </div>
+      </div>
+
+      <div id="callBanner" class="call-banner" hidden></div>
+      <div id="threadMessages" class="thread-body"></div>
+
+      <form id="threadForm" class="thread-foot">
+        <div class="quick-row">
+          <button type="button" class="btn-chip" id="btnSalam">Salam Cepat</button>
+          <button type="button" class="btn-chip" id="btnVoiceNote">Voice Note</button>
+          <label class="btn-chip" style="cursor:pointer;">
+            Gambar/File
+            <input type="file" id="fileInput" hidden />
+          </label>
+        </div>
+        <div class="send-row">
+          <input id="msgInput" type="text" placeholder="Ketik pesan..." />
+          <button type="submit" class="btn-navy">Kirim</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./chat-app.js"></script>
+</body>
+</html>

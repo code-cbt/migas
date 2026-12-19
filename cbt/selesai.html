@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Ujian Selesai — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./cbt.css" />
+</head>
+<body>
+  <header class="cbt-topbar">
+    <strong>Rekap Ujian CBT — SMK Apapun</strong>
+    <a class="nav-btn" href="../index.html">Beranda</a>
+  </header>
+
+  <main class="cbt-shell" style="max-width:720px;">
+    <div class="card">
+      <h1 style="margin-top:0;">Ujian Selesai &amp; Terekap</h1>
+      <div id="resultSummary"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Cetak Bukti / Lembar Jawaban</button>
+        <a class="btn btn-secondary" href="./monitoring.html">Lihat Monitoring</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./cbt.js"></script>
+  <script>
+    (function () {
+      var res = window.CbtEngine.getLastResult();
+      var box = document.getElementById("resultSummary");
+      if (!res) {
+        box.innerHTML = "<p>Belum ada data hasil ujian.</p>";
+        return;
+      }
+      box.innerHTML =
+        "<p><strong>Peserta:</strong> " + res.username + "</p>" +
+        "<p><strong>Skor PG:</strong> " + res.pgCorrect + " / " + res.pgTotal + " (" + res.score + ")</p>" +
+        "<p><strong>Pelanggaran Tab:</strong> " + res.violations + "</p>" +
+        "<p><strong>Waktu Submit:</strong> " + res.submittedAt + "</p>";
+    })();
+  </script>
+</body>
+</html>

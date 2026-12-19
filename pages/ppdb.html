@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>PPDB Online — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-box" href="../index.html">
+        <img class="brand-logo" src="../assets/logo.png" alt="Logo SMK Apapun" />
+        <div class="brand-title">PPDB SMK Apapun</div>
+      </a>
+      <nav class="top-nav">
+        <a class="nav-btn" href="../index.html">Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:720px;">
+    <div class="card">
+      <h1 style="margin-top:0;">Formulir Pendaftaran Siswa Baru (PPDB)</h1>
+      <form id="ppdbForm" style="display:grid;gap:12px;">
+        <input id="ppdbNama" type="text" required placeholder="Nama Lengkap Calon Siswa" style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <select id="ppdbJurusan" required style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;">
+          <option value="">Pilih Kompetensi Keahlian</option>
+          <option value="TJKT">Teknik Jaringan Komputer &amp; Telekomunikasi</option>
+          <option value="TP">Teknik Pemboran / Produksi</option>
+          <option value="OTKP">Otomatisasi &amp; Tata Kelola Perkantoran</option>
+        </select>
+        <input id="ppdbKontak" type="text" required placeholder="No. WA Orang Tua / Wali" style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
+      </form>
+      <div id="ppdbStatus" style="margin-top:14px;font-weight:600;"></div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script>
+    (function () {
+      document.getElementById("ppdbForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = {
+          kode: "PPDB-" + String(Date.now()).slice(-5),
+          nama: document.getElementById("ppdbNama").value.trim(),
+          jurusan: document.getElementById("ppdbJurusan").value,
+          kontak: document.getElementById("ppdbKontak").value.trim(),
+          status: "Menunggu Verifikasi TU / Humas"
+        };
+        var list = JSON.parse(localStorage.getItem("smk_ppdb_v1") || "[]");
+        list.unshift(data);
+        localStorage.setItem("smk_ppdb_v1", JSON.stringify(list));
+        document.getElementById("ppdbStatus").textContent = "Terdaftar dengan kode " + data.kode + " — Status: " + data.status;
+        this.reset();
+      });
+    })();
+  </script>
+  <script src="../js/chat-web.js"></script>
+</body>
+</html>

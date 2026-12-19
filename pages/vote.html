@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Pemilihan Ketua OSIS — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-box" href="../index.html">
+        <img class="brand-logo" src="../assets/logo.png" alt="Logo SMK Apapun" />
+        <div class="brand-title">E-Voting OSIS SMK Apapun</div>
+      </a>
+      <nav class="top-nav">
+        <a class="nav-btn" href="../index.html">Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="voteLockBanner" class="alert-warn" style="display:none;margin-bottom:16px;">
+      <strong>Masa Voting Aktif:</strong> Layar dikunci khusus pemilihan sampai Anda selesai memilih atau waktu habis.
+    </div>
+
+    <div class="card">
+      <h1 style="margin-top:0;">Pemilihan Ketua &amp; Wakil Ketua OSIS</h1>
+      <p style="color:var(--text-muted);">Pilih 1 dari 3 pasangan calon. Setelah disahkan Pembina/Waka Kesiswaan, pemenang otomatis menjadi pengurus periode berikutnya.</p>
+
+      <div id="paslonGrid" class="grid-3"></div>
+
+      <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button id="btnKirimVote" type="button" class="btn btn-primary">Kirim Suara</button>
+        <span id="voteStatusText" style="font-weight:600;"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script>
+    (function () {
+      var paslon = [
+        { id: "PASLON-1", nama: "Paslon 01: Raka &amp; Nisa", visi: "Digitalisasi kegiatan OSIS &amp; ekstrakurikuler." },
+        { id: "PASLON-2", nama: "Paslon 02: Dimas &amp; Tari", visi: "Koperasi siswa transparan &amp; prestasi olahraga." },
+        { id: "PASLON-3", nama: "Paslon 03: Farhan &amp; Sinta", visi: "Lingkungan sekolah hijau &amp; literasi aktif." }
+      ];
+      var selected = null;
+      var votedKey = "smk_vote_done_v1";
+      var grid = document.getElementById("paslonGrid");
+      var statusEl = document.getElementById("voteStatusText");
+
+      if (localStorage.getItem("smk_vote_lock") === "1" && !localStorage.getItem(votedKey)) {
+        document.getElementById("voteLockBanner").style.display = "block";
+      }
+
+      paslon.forEach(function (p) {
+        var card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = "<h3>" + p.nama + "</h3><p>" + p.visi + "</p><button type='button' class='btn btn-secondary' data-id='" + p.id + "'>Pilih Paslon</button>";
+        card.querySelector("button").addEventListener("click", function () {
+          selected = p.id;
+          Array.prototype.forEach.call(grid.querySelectorAll("button"), function (b) {
+            b.className = b.getAttribute("data-id") === selected ? "btn btn-primary" : "btn btn-secondary";
+          });
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById("btnKirimVote").addEventListener("click", function () {
+        if (localStorage.getItem(votedKey)) {
+          statusEl.textContent = "Anda sudah menggunakan hak suara.";
+          return;
+        }
+        if (!selected) {
+          statusEl.textContent = "Silakan pilih salah satu pasangan calon terlebih dahulu.";
+          return;
+        }
+        var tally = JSON.parse(localStorage.getItem("smk_vote_tally") || "{}");
+        tally[selected] = (tally[selected] || 0) + 1;
+        localStorage.setItem("smk_vote_tally", JSON.stringify(tally));
+        localStorage.setItem(votedKey, selected);
+        localStorage.removeItem("smk_vote_lock");
+        document.getElementById("voteLockBanner").style.display = "none";
+        statusEl.textContent = "Suara tercatat untuk " + selected + ". Menunggu pengesahan Pembina/Waka.";
+      });
+    })();
+  </script>
+  <script src="../js/chat-web.js"></script>
+</body>
+</html>

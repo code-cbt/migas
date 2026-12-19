@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>SMK Apapun — Portal Sekolah</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner">Mode Presentasi Terkunci — Geser ke kanan-kiri jika diperlukan</div>
+
+  <div class="demo-stage-wrap">
+    <div class="demo-stage">
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="brand-box" href="./index.html">
+            <img class="brand-logo" src="./assets/logo.png" alt="Logo SMK Apapun" />
+            <div>
+              <div class="brand-title">SMK Apapun</div>
+              <div class="brand-sub">www.namaweb.sch.id</div>
+            </div>
+          </a>
+
+          <nav class="top-nav" aria-label="Navigasi Utama">
+            <button class="nav-btn is-active" data-tab="beranda">Beranda</button>
+            <button class="nav-btn" data-tab="belajar">Belajar</button>
+            <button class="nav-btn" data-tab="komunikasi">Komunikasi</button>
+            <button class="nav-btn" data-tab="organisasi">Organisasi</button>
+            <button class="nav-btn" data-tab="profil">Profil</button>
+            <a class="nav-btn" href="./pages/login.html">Masuk</a>
+            <a class="nav-btn" href="./cbt/login.html">CBT</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container">
+        <section id="tab-beranda" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <h2>Slideshow Informasi Sekolah</h2>
+              <img id="heroSlideImg" src="./assets/hero-16x9.jpg" alt="Slideshow SMK Apapun" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;" />
+              <p id="heroSlideCaption" style="margin:10px 0 0;font-weight:600;"></p>
+              <div class="slideshow-bar">
+                <div class="slideshow-controls">
+                  <button type="button" class="btn-mini" id="slidePrev">Prev</button>
+                  <button type="button" class="btn-mini" id="slideNext">Next</button>
+                  <button type="button" class="btn-mini" id="slidePause">Jeda</button>
+                </div>
+                <div id="slideDots" class="slide-dots"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Galeri Terbaru</h2>
+              <p style="color:var(--text-muted);margin-top:0;">Klik foto di bawah untuk membuka galeri kegiatan &amp; prestasi lengkap.</p>
+              <a href="./pages/galeri.html" style="display:block;">
+                <img src="./assets/galeri-terbaru.jpg" alt="Foto terbaru kegiatan SMK Apapun" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;" />
+              </a>
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-primary" href="./pages/galeri.html">Buka Galeri Lengkap</a>
+                <a class="btn btn-secondary" href="./pages/ppdb.html">Daftar PPDB</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <h2 style="margin:0;">Berita Terbaru</h2>
+              <a class="btn btn-secondary" href="./pages/login.html">Kelola Berita (Admin)</a>
+            </div>
+            <div id="beritaList" class="grid-3" style="margin-top:14px;"></div>
+          </div>
+        </section>
+
+        <section id="tab-belajar" class="tab-panel" hidden>
+          <div class="card">
+            <h2>Belajar &amp; Ujian</h2>
+            <p>Akses materi, tugas, jadwal 5/6 hari, serta ujian berbasis komputer.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="./elearning/index.html">Masuk E-Learning</a>
+              <a class="btn btn-secondary" href="./cbt/login.html">Masuk CBT (/cbt/)</a>
+              <a class="btn btn-secondary" href="./cbt/kumpulan-soal.html">Kumpulan Soal PDF</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-komunikasi" class="tab-panel" hidden>
+          <div class="card">
+            <h2>Komunikasi Sekolah</h2>
+            <p>Gunakan tombol Chat di kanan bawah untuk chat web, atau buka aplikasi chat resmi sesuai peran.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="./chat-app/index.html">Chat Sekolah (Web App)</a>
+              <a class="btn btn-secondary" href="./admin-chat/index.html">Admin Chat (Khusus Admin)</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-organisasi" class="tab-panel" hidden>
+          <div class="card">
+            <h2>Organisasi, OSIS, Eskul &amp; Koperasi</h2>
+            <p>Struktur OSIS, program kerja, koperasi ekstrakurikuler, dan pemilihan ketua.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="./pages/vote.html">Halaman Vote OSIS</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-profil" class="tab-panel" hidden>
+          <div class="card">
+            <h2>Profil SMK Apapun</h2>
+            <p><strong>Visi &amp; Misi:</strong> Mencetak lulusan vokasi unggul, berkarakter, dan siap kerja.</p>
+            <h3>Daftar Guru &amp; Pimpinan (Data Publik Aman)</h3>
+            <div id="guruPublikList" class="grid-3"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navigasi HP">
+        <button class="bottom-nav-btn is-active" data-tab="beranda">Beranda</button>
+        <button class="bottom-nav-btn" data-tab="belajar">Belajar</button>
+        <button class="bottom-nav-btn" data-tab="komunikasi">Chat</button>
+        <button class="bottom-nav-btn" data-tab="organisasi">OSIS</button>
+        <button class="bottom-nav-btn" data-tab="profil">Profil</button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/berita.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/chat-web.js"></script>
+</body>
+</html>

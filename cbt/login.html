@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>CBT Login — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./cbt.css" />
+</head>
+<body>
+  <div id="cbtWaitOverlay" class="cbt-wait-overlay">
+    <div class="card" style="max-width:420px;color:var(--text-main);">
+      <h2 style="margin-top:0;">Silahkan menunggu, ujian akan segera dimulai</h2>
+      <p style="color:var(--text-muted);margin-bottom:0;">Sinkronisasi sesi ruang ujian sedang berlangsung...</p>
+    </div>
+  </div>
+
+  <header class="cbt-topbar">
+    <div>
+      <strong>CBT SMK Apapun (/cbt/)</strong>
+      <div style="font-size:0.85rem;color:#DBEAFE;">Antarmuka Ujian Terpisah • Anti-Bentrok 500+ Peserta</div>
+    </div>
+    <a class="nav-btn" href="../index.html">Beranda</a>
+  </header>
+
+  <main class="cbt-shell" style="max-width:520px;">
+    <div class="card">
+      <h1 style="margin-top:0;">Masuk Ruang Ujian</h1>
+      <form id="cbtLoginForm" style="display:grid;gap:12px;">
+        <input id="cbtUser" type="text" required placeholder="Username Ujian (contoh: UKR10606)" style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <input id="cbtPass" type="password" required placeholder="Password 6 Karakter" style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <input id="cbtToken" type="text" required placeholder="Token Sesi Ujian" style="min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <label style="display:inline-flex;align-items:center;gap:8px;">
+          <input id="cbtSusulan" type="checkbox" />
+          <span>Mode Ujian Susulan (Ruang Khusus)</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Mulai Ujian</button>
+      </form>
+      <div id="cbtLoginMsg" style="margin-top:12px;color:var(--danger);font-weight:600;"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-secondary" href="./monitoring.html">Monitoring &amp; Kartu QR</a>
+        <a class="btn btn-secondary" href="./kumpulan-soal.html">Kumpulan Soal PDF</a>
+        <a class="btn btn-secondary" href="./ulangan-harian.html">Ulangan Harian</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./cbt.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      if (params.get("u")) document.getElementById("cbtUser").value = params.get("u");
+      if (params.get("p")) document.getElementById("cbtPass").value = params.get("p");
+      if (params.get("token")) document.getElementById("cbtToken").value = params.get("token");
+
+      document.getElementById("cbtLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var u = document.getElementById("cbtUser").value.trim().toUpperCase();
+        var p = document.getElementById("cbtPass").value.trim().toUpperCase();
+        var token = document.getElementById("cbtToken").value.trim().toUpperCase();
+        var susulan = document.getElementById("cbtSusulan").checked;
+
+        if (!window.CbtEngine.validateExamCode(u) || p.length < 4 || !token) {
+          document.getElementById("cbtLoginMsg").textContent = "Username harus tanpa huruf O/I, password & token wajib diisi.";
+          return;
+        }
+
+        window.CbtEngine.showWait("Silahkan menunggu, ujian akan segera dimulai");
+        var delayMs = window.CbtEngine.antiCollisionDelayMs();
+        setTimeout(function () {
+          window.CbtEngine.createSession({
+            username: u,
+            token: token,
+            susulan: susulan,
+            loginAt: Date.now(),
+            durationSec: 60 * 60
+          });
+          location.href = "./kerjakan.html";
+        }, delayMs);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "appName": "Chat Sekolah - SMK Apapun",
+  "packageName": "com.smkapapun.chatsekolah",
+  "versionName": "1.0.0",
+  "minSdk": 24,
+  "targetPath": "chat-app/",
+  "userAgent": "ChatSekolah-App",
+  "outputApk": "Chat-Sekolah-SMK-Apapun-v1.0.0.apk"
+}

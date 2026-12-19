@@ -1,0 +1,100 @@
+/* Mode Presentasi Terkunci (Desktop 1280px & Smartphone 390x844px) */
+.demo-banner {
+  display: none;
+  background: var(--navy-dark);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+body.demo-desktop-locked .demo-banner,
+body.demo-mobile-locked .demo-banner {
+  display: block;
+}
+
+body.demo-desktop-locked .demo-stage-wrap {
+  overflow-x: auto;
+  padding: 16px 0;
+}
+
+body.demo-desktop-locked .demo-stage {
+  width: 1280px;
+  min-width: 1280px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+}
+
+body.demo-mobile-locked .demo-stage-wrap {
+  overflow-x: auto;
+  padding: 20px 12px;
+}
+
+body.demo-mobile-locked .demo-stage {
+  width: 390px;
+  min-width: 390px;
+  min-height: 844px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  border: 6px solid var(--navy);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(11, 47, 91, 0.22);
+}
+
+/* Smartphone Asli: Tanpa Navigasi Atas, Hanya Bottom Nav 5 Tab */
+@media (max-width: 768px) {
+  body:not(.demo-desktop-locked) .top-nav {
+    display: none;
+  }
+
+  body:not(.demo-desktop-locked) .grid-2,
+  body:not(.demo-desktop-locked) .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  body:not(.demo-desktop-locked) .container {
+    padding: 14px 14px 92px;
+  }
+
+  body:not(.demo-desktop-locked) .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #FFFFFF;
+    border-top: 2px solid var(--border);
+    padding: 4px 4px env(safe-area-inset-bottom, 6px);
+  }
+
+  .bottom-nav-btn {
+    min-height: 52px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+
+  .bottom-nav-btn.is-active {
+    color: var(--navy);
+    background: var(--accent-soft);
+    border-radius: 10px;
+  }
+
+  body:not(.demo-desktop-locked) .chat-fab {
+    bottom: 78px;
+    right: 16px;
+  }
+}

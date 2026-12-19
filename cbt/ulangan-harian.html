@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Ulangan Harian A4 — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./cbt.css" />
+  <style>
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a4-footer {
+      border-top: 2px solid var(--navy);
+      padding-top: 10px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="cbt-topbar no-print">
+    <strong>Ulangan Harian (Format A4 Portrait)</strong>
+    <button type="button" class="btn btn-secondary" onclick="window.print()">Cetak A4 PDF</button>
+  </header>
+
+  <main class="cbt-shell">
+    <div class="a4-sheet">
+      <div>
+        <h2 style="margin-top:0;">KARTU &amp; LEMBAR ULANGAN HARIAN</h2>
+        <table class="data-table">
+          <tbody>
+            <tr><th>Nama</th><td>Ahmad Fauzi</td><th>Kelas / Jurusan</th><td>X TJKT</td></tr>
+            <tr><th>Kode / Token</th><td>UH-TJKT-01 / TKN-UH</td><th>NIS</th><td>2026001</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px;">Kerjakan soal ulangan harian sesuai instruksi guru mata pelajaran.</p>
+      </div>
+      <div class="a4-footer">
+        Username = NIS (2026001) &nbsp;|&nbsp; Password = DDMMYYYY Tanggal Lahir (contoh: 15082010)
+      </div>
+    </div>
+  </main>
+</body>
+</html>

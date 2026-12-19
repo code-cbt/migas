@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>E-Learning Lengkap — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="./elearning.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-box" href="../index.html">
+        <img class="brand-logo" src="../assets/logo.png" alt="Logo SMK Apapun" />
+        <div>
+          <div class="brand-title">E-Learning &amp; Manajemen Sekolah</div>
+          <div class="brand-sub">Jadwal 5/6 Hari • SPP • Feed • WA</div>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a class="nav-btn" href="./index.html">Panel Peran</a>
+        <a class="nav-btn" href="../cbt/login.html">CBT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="display:grid;gap:16px;">
+    <section class="card">
+      <h2 style="margin-top:0;">1. Generator Jadwal Otomatis (5 Hari / 6 Hari)</h2>
+      <div class="filter-bar">
+        <select id="modeHari">
+          <option value="5">Kurikulum 5 Hari (Senin–Jumat)</option>
+          <option value="6">Kurikulum 6 Hari (Senin–Sabtu)</option>
+        </select>
+        <input id="lintasGuru" type="text" placeholder="Guru lintas mapel (menunggu Kepsek)" style="flex:1;min-width:220px;" />
+        <button type="button" class="btn btn-primary" id="btnGenJadwal">Generate Jadwal</button>
+      </div>
+      <div id="jadwalOutput" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">2. Materi, Tugas, Nilai &amp; Absensi</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Unggah Materi / Tugas</h3>
+          <form id="tugasForm" style="display:grid;gap:10px;">
+            <input id="tugasMapel" type="text" required placeholder="Mata Pelajaran (mis. TJKT)" style="min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;" />
+            <input id="tugasJudul" type="text" required placeholder="Judul Materi / Tugas" style="min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;" />
+            <button type="submit" class="btn btn-primary">Simpan Materi</button>
+          </form>
+        </div>
+        <div>
+          <h3>Daftar Materi &amp; Nilai</h3>
+          <ul id="tugasList" style="margin:0;padding-left:18px;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">3. Tagihan SPP &amp; Pembayaran (TU / Orang Tua)</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>NIS</th><th>Nama</th><th>Bulan</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="sppBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">4. Thread / Feed Internal (Pin &amp; Kedaluwarsa)</h2>
+      <form id="threadForm" style="display:grid;gap:10px;">
+        <input id="threadTeks" type="text" required placeholder="Tulis pengumuman atau diskusi internal..." style="min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;" />
+        <div class="filter-bar">
+          <label><input type="checkbox" id="threadPin" /> Pin di atas</label>
+          <input id="threadExp" type="date" aria-label="Tanggal kedaluwarsa" />
+          <button type="submit" class="btn btn-primary">Posting</button>
+        </div>
+      </form>
+      <div id="threadList" style="margin-top:12px;display:grid;gap:10px;"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">5. Kirim WhatsApp Massal / Tertarget &amp; Laporan PDF</h2>
+      <div class="filter-bar">
+        <select id="waTarget">
+          <option value="semua">Semua Orang Tua</option>
+          <option value="X TJKT">Kelas X TJKT</option>
+          <option value="XI TP">Kelas XI TP</option>
+          <option value="XII OTKP">Kelas XII OTKP</option>
+        </select>
+        <input id="waPesan" type="text" placeholder="Isi pesan WA resmi sekolah..." style="flex:1;min-width:240px;" />
+        <button type="button" class="btn btn-primary" id="btnKirimWa">Buka WA</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Cetak Laporan PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    (function () {
+      var hari5 = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
+      var hari6 = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      var mapelPool = ["Matematika", "Bahasa Indonesia", "TJKT", "Produktif Kejuruan", "PJOK"];
+
+      function renderJadwal() {
+        var mode = document.getElementById("modeHari").value;
+        var days = mode === "6" ? hari6 : hari5;
+        var lintas = document.getElementById("lintasGuru").value.trim();
+        var html = "<table class='data-table'><thead><tr><th>Hari</th><th>Jam 1-3</th><th>Jam 4-6</th><th>Status Lintas Mapel</th></tr></thead><tbody>";
+        days.forEach(function (d, i) {
+          html += "<tr><td>" + d + "</td><td>" + mapelPool[i % mapelPool.length] + "</td><td>" + mapelPool[(i + 1) % mapelPool.length] + "</td><td>" + (lintas ? lintas + " (Menunggu Kepsek)" : "Normal") + "</td></tr>";
+        });
+        html += "</tbody></table>";
+        document.getElementById("jadwalOutput").innerHTML = html;
+      }
+
+      var sppData = JSON.parse(localStorage.getItem("smk_spp_v1") || "null") || [
+        { nis: "2026001", nama: "Ahmad Fauzi", bulan: "Juni 2026", nominal: "Rp 250.000", lunas: false },
+        { nis: "2026002", nama: "Dewi Lestari", bulan: "Juni 2026", nominal: "Rp 250.000", lunas: true }
+      ];
+
+      function renderSpp() {
+        var body = document.getElementById("sppBody");
+        body.innerHTML = sppData.map(function (s, idx) {
+          return "<tr><td>" + s.nis + "</td><td>" + s.nama + "</td><td>" + s.bulan + "</td><td>" + s.nominal + "</td><td>" + (s.lunas ? "Lunas" : "Belum Lunas") + "</td><td><button type='button' class='btn-mini' data-idx='" + idx + "'>Tandai Lunas</button></td></tr>";
+        }).join("");
+        body.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var i = Number(btn.getAttribute("data-idx"));
+            sppData[i].lunas = true;
+            localStorage.setItem("smk_spp_v1", JSON.stringify(sppData));
+            renderSpp();
+          });
+        });
+      }
+
+      var tugasData = JSON.parse(localStorage.getItem("smk_tugas_v1") || "[]");
+      function renderTugas() {
+        var ul = document.getElementById("tugasList");
+        ul.innerHTML = tugasData.map(function (t) {
+          return "<li><strong>[" + t.mapel + "]</strong> " + t.judul + "</li>";
+        }).join("") || "<li>Belum ada materi tersimpan.</li>";
+      }
+
+      var threadData = JSON.parse(localStorage.getItem("smk_thread_v1") || "[]");
+      function renderThread() {
+        var today = new Date().toISOString().slice(0, 10);
+        var active = threadData.filter(function (item) {
+          return !item.exp || item.exp >= today;
+        }).sort(function (a, b) {
+          return (b.pin ? 1 : 0) - (a.pin ? 1 : 0);
+        });
+        document.getElementById("threadList").innerHTML = active.map(function (item) {
+          return "<div class='card'>" + (item.pin ? "<strong>[PIN]</strong> " : "") + item.teks + (item.exp ? " <small>(Exp: " + item.exp + ")</small>" : "") + "</div>";
+        }).join("") || "<p style='color:var(--text-muted);'>Belum ada thread aktif.</p>";
+      }
+
+      document.getElementById("btnGenJadwal").addEventListener("click", renderJadwal);
+      document.getElementById("tugasForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        tugasData.unshift({ mapel: document.getElementById("tugasMapel").value.trim(), judul: document.getElementById("tugasJudul").value.trim() });
+        localStorage.setItem("smk_tugas_v1", JSON.stringify(tugasData));
+        renderTugas();
+        this.reset();
+      });
+      document.getElementById("threadForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        threadData.unshift({
+          teks: document.getElementById("threadTeks").value.trim(),
+          pin: document.getElementById("threadPin").checked,
+          exp: document.getElementById("threadExp").value
+        });
+        localStorage.setItem("smk_thread_v1", JSON.stringify(threadData));
+        renderThread();
+        this.reset();
+      });
+      document.getElementById("btnKirimWa").addEventListener("click", function () {
+        var target = document.getElementById("waTarget").value;
+        var pesan = encodeURIComponent("[SMK Apapun - " + target + "] " + (document.getElementById("waPesan").value || "Informasi resmi sekolah."));
+        var phone = (window.APP_CONFIG && window.APP_CONFIG.contacts && window.APP_CONFIG.contacts.whatsapp || "+6281234567890").replace(/\D/g, "");
+        window.open("https://wa.me/" + phone + "?text=" + pesan, "_blank", "noopener");
+      });
+
+      renderJadwal();
+      renderSpp();
+      renderTugas();
+      renderThread();
+    })();
+  </script>
+  <script src="../js/chat-web.js"></script>
+</body>
+</html>

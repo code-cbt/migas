@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Detail Berita — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-box" href="../index.html">
+        <img class="brand-logo" src="../assets/logo.png" alt="Logo SMK Apapun" />
+        <div class="brand-title">SMK Apapun</div>
+      </a>
+      <nav class="top-nav">
+        <a class="nav-btn" href="../index.html">Kembali ke Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card" id="detailBeritaCard">
+      <p id="beritaTanggal" style="color:var(--text-muted);margin:0;"></p>
+      <h1 id="beritaJudul" style="margin:6px 0 12px;">Memuat berita...</h1>
+      <img id="beritaFoto" src="../assets/hero-16x9.jpg" alt="Foto berita" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;" />
+      <div id="beritaIsi" style="margin-top:16px;white-space:pre-line;"></div>
+    </article>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/berita.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = params.get("id");
+      var item = window.BeritaStore ? window.BeritaStore.getById(id) : null;
+      if (!item) {
+        document.getElementById("beritaJudul").textContent = "Berita tidak ditemukan";
+        return;
+      }
+      document.getElementById("beritaTanggal").textContent = item.tanggal + " • Oleh " + item.penulis;
+      document.getElementById("beritaJudul").textContent = item.judul;
+      document.getElementById("beritaFoto").src = item.foto || "../assets/hero-16x9.jpg";
+      document.getElementById("beritaIsi").textContent = item.isi;
+    })();
+  </script>
+  <script src="../js/chat-web.js"></script>
+</body>
+</html>

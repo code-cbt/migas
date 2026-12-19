@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Monitoring &amp; Kartu Ujian CBT — SMK Apapun</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./cbt.css" />
+  <style>
+    .blok-4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kartu-qr {
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px;
+      background: #FFFFFF;
+    }
+    .essay-vertikal {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="cbt-topbar">
+    <div>
+      <strong>Monitoring CBT, Kartu QR &amp; Cetak 4 Blok</strong>
+      <div style="font-size:0.85rem;color:#DBEAFE;">Susulan (1 Ruang Khusus) • Beda dari Remedial • Klausul 30 Menit</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="nav-btn" href="./login.html">Login CBT</a>
+      <a class="nav-btn" href="./kumpulan-soal.html">Kumpulan Soal</a>
+      <a class="nav-btn" href="./ulangan-harian.html">Ulangan Harian</a>
+    </div>
+  </header>
+
+  <main class="cbt-shell" style="display:grid;gap:16px;">
+    <section class="card no-print">
+      <h1 style="margin-top:0;">Filter Monitoring Peserta</h1>
+      <div class="filter-bar">
+        <select id="monKelas"><option value="">Semua Kelas</option><option value="X TJKT">X TJKT</option><option value="XI TP">XI TP</option></select>
+        <select id="monJurusan"><option value="">Semua Jurusan</option><option value="TJKT">TJKT</option><option value="TP">TP</option></select>
+        <select id="monSesi"><option value="Sesi 1">Sesi 1</option><option value="Sesi 2">Sesi 2</option></select>
+        <select id="monHari"><option value="Hari 1">Hari 1</option><option value="Hari 2">Hari 2</option></select>
+        <select id="monTahun"><option value="2026/2027">TA 2026/2027</option></select>
+        <button type="button" class="btn btn-primary" id="btnGenKartu">Generate Kartu Ruang (Tanpa O/I)</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Cetak PDF</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Status Login Peserta &amp; Ruang Susulan</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Username</th><th>Kelas/Jurusan</th><th>Sesi</th><th>Jenis</th><th>Status</th><th>Auto-Login QR</th></tr>
+        </thead>
+        <tbody id="monBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Kartu Ujian Per Ruang Per Hari (Tanda Tangan Kosong)</h2>
+      <div id="kartuGrid" class="grid-3"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Cetak Jawaban Per Siswa — 4 Blok (No / Jawaban / Keterangan)</h2>
+      <div id="blok4Box" class="blok-4-grid"></div>
+      <h3>Soal Essay (Tampil Vertikal)</h3>
+      <div id="essayVertikal" class="essay-vertikal"></div>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="./cbt.js"></script>
+  <script>
+    (function () {
+      var SAFE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      function randCode(len) {
+        var out = "";
+        for (var i = 0; i < len; i++) out += SAFE_CHARS[Math.floor(Math.random() * SAFE_CHARS.length)];
+        return out;
+      }
+
+      var peserta = [
+        { user: "UKR11906", kelas: "X TJKT", jurusan: "TJKT", sesi: "Sesi 1", jenis: "Reguler", status: "Mengerjakan (>30m)" },
+        { user: "UKR21906", kelas: "XI TP", jurusan: "TP", sesi: "Sesi 1", jenis: "Susulan (Ruang Khusus)", status: "Login" },
+        { user: "UKR31906", kelas: "X TJKT", jurusan: "TJKT", sesi: "Sesi 2", jenis: "Reguler", status: "Selesai" }
+      ];
+
+      function renderMon() {
+        var k = document.getElementById("monKelas").value;
+        var j = document.getElementById("monJurusan").value;
+        var rows = peserta.filter(function (p) {
+          return (!k || p.kelas === k) && (!j || p.jurusan === j);
+        });
+        document.getElementById("monBody").innerHTML = rows.map(function (p) {
+          var qrUrl = "./login.html?u=" + encodeURIComponent(p.user) + "&token=TKN19";
+          return "<tr><td>" + p.user + "</td><td>" + p.kelas + " / " + p.jurusan + "</td><td>" + p.sesi + "</td><td>" + p.jenis + "</td><td>" + p.status + "</td><td><a href='" + qrUrl + "'>QR Auto-Login</a></td></tr>";
+        }).join("");
+      }
+
+      function renderKartu() {
+        var cards = [];
+        for (var i = 1; i <= 3; i++) {
+          var u = "UKR" + i + "1906";
+          var pass = randCode(6);
+          var qrPayload = "QR:" + u + ":" + pass + ":TKN19";
+          cards.push(
+            "<div class='kartu-qr'>" +
+            "<strong>KARTU UJIAN — RUANG " + i + "</strong>" +
+            "<div>Username: <strong>" + u + "</strong></div>" +
+            "<div>Password: <strong>" + pass + "</strong></div>" +
+            "<div style='font-size:0.8rem;color:var(--text-muted);margin:6px 0;'>" + qrPayload + "</div>" +
+            "<div style='margin-top:18px;border-top:1px dashed #334155;padding-top:4px;font-size:0.8rem;'>Tanda Tangan Peserta / Pengawas</div>" +
+            "</div>"
+          );
+        }
+        document.getElementById("kartuGrid").innerHTML = cards.join("");
+      }
+
+      function render4Blok() {
+        var blocks = [];
+        for (var b = 0; b < 4; b++) {
+          var rows = "";
+          for (var n = b * 5 + 1; n <= (b + 1) * 5; n++) {
+            rows += "<tr><td>" + n + "</td><td>" + (n % 2 === 0 ? "B" : "A") + "</td><td>Terekam</td></tr>";
+          }
+          blocks.push("<table class='data-table'><thead><tr><th>No</th><th>Jawaban</th><th>Keterangan</th></tr></thead><tbody>" + rows + "</tbody></table>");
+        }
+        document.getElementById("blok4Box").innerHTML = blocks.join("");
+
+        document.getElementById("essayVertikal").innerHTML =
+          "<div class='card'><strong>Essay 1:</strong> Jelaskan langkah singkat diagnosis kabel LAN menggunakan LAN Tester.</div>" +
+          "<div class='card'><strong>Essay 2:</strong> Sebutkan perbedaan ujian susulan dan remedial.</div>";
+      }
+
+      document.getElementById("monKelas").addEventListener("change", renderMon);
+      document.getElementById("monJurusan").addEventListener("change", renderMon);
+      document.getElementById("btnGenKartu").addEventListener("click", renderKartu);
+
+      renderMon();
+      renderKartu();
+      render4Blok();
+    })();
+  </script>
+</body>
+</html>
