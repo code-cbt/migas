@@ -109,4 +109,8 @@
     renderBerita();
     renderGuruPublik();
   });
+  window.addEventListener("smk:cms-updated", function () {
+  renderBerita();
+  renderSlides();
+});
 })();
